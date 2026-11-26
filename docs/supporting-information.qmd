@@ -38,11 +38,11 @@ author:
 library("tidyverse")
 ```
 
-# Climber cutting
+# Climber cutting {#sec-climb-cut}
 
 Three of the Sabah Biodiversity Experiment plots included in this study received
 a complete climber cutting treatment as part of a different experiment (plots numbered 5, 11 and 14),
-where all lianas $\ge$ 10 cm in height were cut at the base in 2011 and 2014. ^[O’Brien, M. J. et al. Positive effects of liana cutting on seedlings are reduced during El Niño-induced drought. Journal of Applied Ecology 56, 891–901 (2019). doi: [10.1111/1365-2664.13335](https://doi.org/10.1111/1365-2664.13335)]
+where all lianas $\ge$ 10 cm in height were cut at the base in 2011 and 2014, eight and eleven years after planting. ^[O’Brien, M. J. et al. Positive effects of liana cutting on seedlings are reduced during El Niño-induced drought. Journal of Applied Ecology 56, 891–901 (2019). doi: [10.1111/1365-2664.13335](https://doi.org/10.1111/1365-2664.13335)]
 
 Including the climber cutting treatment as a fixed effect in our growth and survival models
 did not change our results.
@@ -53,7 +53,7 @@ did not change our results.
 ![Comparison of parameters from survival models with and without a fixed effect of climber cutting. Facet rows show results from the original model presented in the main text, and a model with the addition of a fixed effect for climber cutting treatment. Point shows the median of the posterior distribution with lines dentoting the 95% credible interval.](../code/notebooks/figures/2025-09-09_supp-climber-cutting/unnamed-chunk-12-1.png){#fig-climber-cutting-surv width=400}
 
 
-# Species taxonomy
+# Species taxonomy {#sec-taxa}
 
 In the main text we use current accepted species names. Here, for reference, we list the old names, which are consistent with prior publications involving the Sabah Biodiversity Experiment. Species names were matched to a static copy of [The World Flora Online (WFO)](http://www.worldfloraonline.org)  v.2024.12 [zenodo.14538251](https://doi.org/10.5281/zenodo.14538251) using the function `WFO.match` from the R package {WorldFlora}. The function `WFO.one` was then used to find one unique matching name for each submitted name. Using the argument `priority = "Accepted"`, it first limits candidates to accepted names, with a possible second step of eliminating accepted names that are synonyms.
 
@@ -217,7 +217,7 @@ Basal diameter measurements were substantially more complete than measurements t
 
 ![Seedling (a) basal diameter and (b) diameter at breast height (DBH) over time in logged and old-growth forests. Points show individual measurements; lines show generalized additive model (GAM) fits, with shaded 95% confidence intervals. GAMs were fit with `ggplot2::geom_smooth(method = "gam")`. Sample sizes indicate the number of plotted measurements in each panel.](../code/notebooks/figures/2026-11-13_dbh-vs-dbase/unnamed-chunk-3-1.png){#fig-diameters width=400}
 
-# Summary of seedling observations by census and plot
+# Summary of seedling observations by census and plot {#sec-summary-tabs}
 
 ```{r}
 #| label: tab-summary-logged
@@ -362,3 +362,14 @@ S_n(L_n)-S_n(U_n), & \text{interval-censored}, \\
 S_n(L_n), & \text{right-censored}.
 \end{cases}
 $$
+
+# Additional details of plot selection and monitoring
+
+The logged forest dataset in this study comprised six 16-species plots from the Sabah Biodiversity Experiment, numbered 3, 5, 8, 11, 14 and 17. These plots were selected since they have been censused more intensively over the past 20 years (at least twelve full censuses compared to three for the remaining 118 plots). Plots 5, 11 and 14 received a climber-cutting treatment described in @sec-climb-cut.
+
+Three complete censuses were made of the entire Sabah Biodiversity Experiment at intervals of approximately one decade, in 2004, 2012 and 2023. A single full census can take several months to complete and since it was logistically infeasible to take diameter measurements at the time of planting, the first measurement of the logged forest seedlings occurred between seven and 28 months after planting. Since the expense and logistical demands of a full census limit them to once every several years, more frequent surveys are made of subsets of the plots. Six 16-species plots (plots numbered 3, 5, 8, 11, 14, 17) were surveyed an additional eight times between 2004 and 2020. Plots numbered 3, 5 and 8 were surveyed on an additional occasion in 2006 and two planting lines from each of five plots (3, 5, 8, 11 and 14) were surveyed an additional 14 times between 2014 and 2019. The seedlings which replaced any initial mortalities in the Sabah Biodiversity Experiment, planted in 2009 - 2010, superseded the first five censuses. Hence, in our dataset, the maximum number of sampling points for an individual seedling in the Sabah Biodiversity Experiment was 26 and the minimum was 6, see also @sec-summary-tabs.
+
+
+The old-growth forest dataset in this study comprised the 20 canopy gap plots in the Danum Valley Conservation Area. The plots contain 25 species: 15 shared with the Sabah Biodiversity Experiment, nine additional dipterocarp species and one durian species. _Hopea ferruginea_, planted in the Sabah Biodiversity Experiment, was unavailable for planting in Danum Valley. Only the 15 shared species were included in the present study, see @sec-taxa.
+
+The Danum Valley Conservation Area plots have been censused in full on 13 occasions between 2004 and 2015 with surveys of subsets of the plots in intervening and subsequent years: on one occasion each in 2009 and 2014, nine times between 2004 and 2011, five times between 2015 and 2019, and once each in 2023, 2024 and 2025. Hence, the maximum number of sampling points for an individual seedling in the Danum Valley Conservation Area was 23 and the minimum was 13, see also @sec-summary-tabs.

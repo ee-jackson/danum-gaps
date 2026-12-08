@@ -10,9 +10,29 @@ format:
   pdf:
     fig-pos: H
     toc: true
-    toc-depth: 1
+    toc-depth: 2
     number-sections: true
     colorlinks: true
+    include-in-header:
+      text: |
+        \renewcommand{\thefigure}{S\arabic{figure}}
+        \renewcommand{\thetable}{S\arabic{table}}
+        \usepackage{etoolbox}
+        \makeatletter
+        \AtBeginDocument{%
+            \let\originalcaptionlistentry\caption@addcontentsline
+            \renewcommand{\caption@addcontentsline}[2]{%
+                \originalcaptionlistentry{#1}{#2}%
+                \edef\captiontocType{#1}%
+                \ifdefstring{\captiontocType}{figure}{%
+                \addcontentsline{toc}{subsection}{\figurename~\thefigure}%
+                }{%
+                \ifdefstring{\captiontocType}{table}{%
+                    \addcontentsline{toc}{subsection}{\tablename~\thetable}%
+                }{}%
+                }%
+            }
+        }\makeatother
 author:
   - name: Eleanor E. Jackson
   - name: Toby D. Jackson
@@ -42,7 +62,7 @@ library("tidyverse")
 
 Three of the Sabah Biodiversity Experiment plots included in this study received
 a complete climber cutting treatment as part of a different experiment (plots numbered 5, 11 and 14),
-where all lianas $\ge$ 10 cm in height were cut at the base in 2011 and 2014, eight and eleven years after planting. ^[O’Brien, M. J. et al. Positive effects of liana cutting on seedlings are reduced during El Niño-induced drought. Journal of Applied Ecology 56, 891–901 (2019). doi: [10.1111/1365-2664.13335](https://doi.org/10.1111/1365-2664.13335)]
+where all lianas $\ge$ 10 cm in height were cut at the base in 2011 and 2014, eight and eleven years after planting.^[O’Brien, M. J. et al. Positive effects of liana cutting on seedlings are reduced during El Niño-induced drought. Journal of Applied Ecology 56, 891–901 (2019). doi: [10.1111/1365-2664.13335](https://doi.org/10.1111/1365-2664.13335)]
 
 Including the climber cutting treatment as a fixed effect in our growth and survival models
 did not change our results.
@@ -58,7 +78,7 @@ did not change our results.
 In the main text we use current accepted species names. Here, for reference, we list the old names, which are consistent with prior publications involving the Sabah Biodiversity Experiment. Species names were matched to a static copy of [The World Flora Online (WFO)](http://www.worldfloraonline.org)  v.2024.12 [zenodo.14538251](https://doi.org/10.5281/zenodo.14538251) using the function `WFO.match` from the R package {WorldFlora}. The function `WFO.one` was then used to find one unique matching name for each submitted name. Using the argument `priority = "Accepted"`, it first limits candidates to accepted names, with a possible second step of eliminating accepted names that are synonyms.
 
 ```{r}
-#| label: tab-species
+#| label: tbl-species
 #| tbl-cap: "Taxonomy of species included in the study"
 
 readr::read_csv(
@@ -136,7 +156,7 @@ breast height, to find the value which gave the lowest Root Mean Squared Error.
 
 ![In (a), estimated values of basal diameter are plotted against their true values. The red line indicates where the estimate is equal to the true value. (b) Shows the distribution of the error around zero (red line).](../code/notebooks/figures/2025-07-28_estimate-basal-diameter/unnamed-chunk-7-1.png){#fig-est-basal width=400}
 
-# Prior choice
+# Prior choice {#sec-priors}
 
 ![Prior and posterior distributions of growth model parameters on the link scale. Columns show model parameters; rows show prior and posterior distributions. The prior density is also shown in grey behind each posterior distribution, over the range displayed in that panel. The same prior was specified for both forest types. Axis scales vary among panels.](../code/notebooks/figures/2025-06-13_growth-prior-vs-posterior/unnamed-chunk-4-1.png){#fig-prior-gro width=400}
 
@@ -155,7 +175,7 @@ breast height, to find the value which gave the lowest Root Mean Squared Error.
 ![Posterior predictive check for the growth model, where the observed data is in dark blue (_y_) and 50 draws from the posterior distribution are in light blue (_y~rep~_).](../code/notebooks/figures/2025-09-12_posterior-predictive-checks/unnamed-chunk-4-1.png){#fig-ppcheck-gro width=400}
 
 ```{r}
-#| label: tab-growth-params
+#| label: tbl-growth-params
 #| tbl-cap: "Posterior estimates of population-level effects from the growth model on the link scale"
 
 readr::read_csv(
@@ -171,7 +191,7 @@ readr::read_csv(
 ![Posterior predictive check for the survival model, where the observed data is in dark blue (_y_) and 50 draws from the posterior distribution are in light blue (_y~rep~_). Conditional Kaplan-Meier curves, represented by _y_, were estimated for seedlings at representive values of basal diameter (the 0.25, 0.5 and 0.75 quartiles +/- the standard distribution multiplied by 0.01). Posterior preditions (_y~rep~_), were made for seedlings of these exact sizes (the 0.25, 0.5 and 0.75 quartiles). ](../code/notebooks/figures/2025-09-12_posterior-predictive-checks/unnamed-chunk-13-1.png){#fig-ppcheck-surv width=400}
 
 ```{r}
-#| label: tab-survival-params
+#| label: tbl-survival-params
 #| tbl-cap: "Posterior estimates of population-level effects from the survival model on the link scale"
 
 readr::read_csv(
@@ -220,7 +240,7 @@ Basal diameter measurements were substantially more complete than measurements t
 # Summary of seedling observations by census and plot {#sec-summary-tabs}
 
 ```{r}
-#| label: tab-summary-logged
+#| label: tbl-summary-logged
 #| tbl-cap: "Count of observed living seedlings in each census of the logged forest plots. Each column corresponds to a plot and each row to a census. Not every plot was included in every census and in censuses 11-19, only two planting lines of five plots were surveyed. Censuses are not evenly spaced in time and each full census took several months to complete. Approximately 1,320 seedlings were planted in each plot, and any seedlings which had died by census 01, were replanted between censuses 05 and 06."
 
 readr::read_rds(
@@ -247,7 +267,7 @@ readr::read_rds(
 ::: {.landscape}
 
 ```{r}
-#| label: tab-summary-oldg
+#| label: tbl-summary-oldg
 #| tbl-cap: "Count of observed living seedlings in each census of the old-growth forest canopy gap plots. Each column corresponds to a plot and each row to a census. Censuses are not evenly spaced in time and not every plot was included in every census. Each plot was planted with 25 individual seedlings, with the intention of including one individual from each of the 25 species. However, due to occasional misidentification or limited availability, some species were represented by multiple individuals, while others were absent. In this study, we focus on the 15 species that were also planted in the logged forest site. Consequently, the initial number of individuals occasionally differs from 15, with some plots containing 14 or 16 individuals."
 
 readr::read_rds(
@@ -275,7 +295,7 @@ readr::read_rds(
 
 # Statistical model specification
 
-We fitted separate models of basal diameter growth and survival. Both models estimated differences between forest types while accounting for variation among species and plots. The growth model described individual seedling growth trajectories over time, allowing all three Gompertz parameters to vary among individuals. Prior distributions and their justification are described in the main text.
+We fitted separate models of basal diameter growth and survival. Both models estimated differences between forest types while accounting for variation among species and plots. The growth model described individual seedling growth trajectories over time, allowing all three Gompertz parameters to vary among individuals. Prior distributions and their justification are described in the main text and visualised in @sec-priors.
 
 In the equations below, $n$ identifies an individual seedling and $j$ identifies a measurement. The notation $f[n]$, $s[n]$, and $p[n]$ identifies the forest type, species, and plot of seedling $n$, respectively. Plots are nested within forest type. The symbol $\sim$ means "is assumed to follow the distribution", and all logarithms are natural logarithms. Normal distributions are written in terms of their mean and variance.
 
@@ -367,9 +387,9 @@ $$
 
 The logged forest dataset in this study comprised six 16-species plots from the Sabah Biodiversity Experiment, numbered 3, 5, 8, 11, 14 and 17. These plots were selected since they have been censused more intensively over the past 20 years (at least twelve full censuses compared to three for the remaining 118 plots). Plots 5, 11 and 14 received a climber-cutting treatment described in @sec-climb-cut.
 
-Three complete censuses were made of the entire Sabah Biodiversity Experiment at intervals of approximately one decade, in 2004, 2012 and 2023. A single full census can take several months to complete and since it was logistically infeasible to take diameter measurements at the time of planting, the first measurement of the logged forest seedlings occurred between seven and 28 months after planting. Since the expense and logistical demands of a full census limit them to once every several years, more frequent surveys are made of subsets of the plots. Six 16-species plots (plots numbered 3, 5, 8, 11, 14, 17) were surveyed an additional eight times between 2004 and 2020. Plots numbered 3, 5 and 8 were surveyed on an additional occasion in 2006 and two planting lines from each of five plots (3, 5, 8, 11 and 14) were surveyed an additional 14 times between 2014 and 2019. The seedlings which replaced any initial mortalities in the Sabah Biodiversity Experiment, planted in 2009 - 2010, superseded the first five censuses. Hence, in our dataset, the maximum number of sampling points for an individual seedling in the Sabah Biodiversity Experiment was 26 and the minimum was 6, see also @sec-summary-tabs.
+Three complete censuses were made of the entire Sabah Biodiversity Experiment at intervals of approximately one decade, in 2004, 2012 and 2023. A single full census can take several months to complete and since it was logistically infeasible to take diameter measurements at the time of planting, the first measurement of the logged forest seedlings occurred between seven and 28 months after planting. Since a full census was limited to once every several years, more frequent surveys are made of subsets of the plots. Six 16-species plots (plots numbered 3, 5, 8, 11, 14, 17) were surveyed an additional eight times between 2004 and 2020. Plots numbered 3, 5 and 8 were surveyed on an additional occasion in 2006 and two planting lines from each of five plots (3, 5, 8, 11 and 14) were surveyed an additional 14 times between 2014 and 2019. The seedlings which replaced any initial mortalities in the Sabah Biodiversity Experiment, planted in 2009 - 2010, superseded the first five censuses. Hence, in our dataset, the maximum number of sampling points for an individual seedling in the Sabah Biodiversity Experiment was 26 and the minimum was 6, see also @sec-summary-tabs.
 
 
-The old-growth forest dataset in this study comprised the 20 canopy gap plots in the Danum Valley Conservation Area. The plots contain 25 species: 15 shared with the Sabah Biodiversity Experiment, nine additional dipterocarp species and one durian species. _Hopea ferruginea_, planted in the Sabah Biodiversity Experiment, was unavailable for planting in Danum Valley. Only the 15 shared species were included in the present study, see @sec-taxa.
+The old-growth forest dataset in this study comprised 20 canopy gap plots in the Danum Valley Conservation Area. The plots contain 25 species: 15 shared with the Sabah Biodiversity Experiment, nine additional dipterocarp species and one durian species. _Hopea ferruginea_, planted in the Sabah Biodiversity Experiment, was unavailable for planting in Danum Valley. Only the 15 shared species were included in the present study, see @sec-taxa.
 
 The Danum Valley Conservation Area plots have been censused in full on 13 occasions between 2004 and 2015 with surveys of subsets of the plots in intervening and subsequent years: on one occasion each in 2009 and 2014, nine times between 2004 and 2011, five times between 2015 and 2019, and once each in 2023, 2024 and 2025. Hence, the maximum number of sampling points for an individual seedling in the Danum Valley Conservation Area was 23 and the minimum was 13, see also @sec-summary-tabs.

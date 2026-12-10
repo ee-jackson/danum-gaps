@@ -61,8 +61,7 @@ library("tidyverse")
 # Climber cutting {#sec-climb-cut}
 
 Three of the Sabah Biodiversity Experiment plots included in this study received
-a complete climber cutting treatment as part of a different experiment (plots numbered 5, 11 and 14),
-where all lianas $\ge$ 10 cm in height were cut at the base in 2011 and 2014, eight and eleven years after planting.^[O’Brien, M. J. et al. Positive effects of liana cutting on seedlings are reduced during El Niño-induced drought. Journal of Applied Ecology 56, 891–901 (2019). doi: [10.1111/1365-2664.13335](https://doi.org/10.1111/1365-2664.13335)]
+a complete climber cutting treatment as part of a different sub-experiment (plots numbered 5, 11 and 14), where all lianas $\ge$ 10 cm in height were cut at the base in 2011 and 2014, eight and eleven years after planting.^[O’Brien, M. J. et al. Positive effects of liana cutting on seedlings are reduced during El Niño-induced drought. Journal of Applied Ecology 56, 891–901 (2019). doi: [10.1111/1365-2664.13335](https://doi.org/10.1111/1365-2664.13335)]
 
 Including the climber cutting treatment as a fixed effect in our growth and survival models
 did not change our results.
@@ -104,6 +103,39 @@ readr::read_csv(
 	knitr::kable()
 ```
 
+
+# Old-growth forest understory plots
+
+In the old-growth forest, each canopy gap seedling plot was paired with a plot 30 m from the gap, under closed canopy. We included only the gap plots in our analysis since they are likely more comparable to the selectively logged forest site in terms of light conditions and were monitored for 10 years longer than the understory plots. However, we provide a visualisation of the understory plot data here for context (@fig-understory).
+
+![Survival and basal diameter growth of seedlings planted in canopy gaps and the understory of old-growth forest. (a) Shows the relationship between time and log-transformed mean basal diameter (mm) for individual seedlings. Each point represents a seedling. (b) Shows the number of seedlings recorded as alive or dead at each census in gap and understory planting sites. Not every plot was visited in each census, hence the total count of seedlings can vary.](../code/notebooks/figures/2026-11-12_gap-v-understory/unnamed-chunk-4-1.png){#fig-understory width=400}
+
+# Temporal change in canopy cover and microclimate
+
+LiDAR data collected in 2013, 2014 and 2020^[Jackson, T.D. _et al._ Airborne laser scanning data for the Sabah Biodiversity Experiment from 2013 and 2020. Zenodo. (2025). doi: [10.5281/zenodo.14917551](https://doi.org/10.5281/zenodo.14917551)] were used to estimate canopy cover and derive microclimate predictions using methods adapted from Jucker _et al._ (2018).^[Jucker, T. _et al._ Canopy structure and topography jointly constrain the microclimate of human-modified tropical landscapes. Global Change Biology 24, 5243-5258 (2018). doi: [10.1111/gcb.14415](https://doi.org/10.1111/gcb.14415)]
+
+Canopy height models and digital terrain models were used to generate 30 m resolution rasters describing elevation, slope, topographic position index, mean and maximum canopy height, and canopy cover above 10 m. Canopy cover was defined as the proportion of each 30 × 30 m pixel with vegetation taller than 10 m.
+
+Regression models were fitted using microclimate measurements from SAFE, Danum Valley and Maliau Basin, following Jucker _et al._ (2018) with four modifications: predictors were derived at 30 m rather than 50 m resolution; canopy cover above 10 m replaced canopy cover above 2 m; plant area index was not included; and interaction terms were omitted. The models were used to predict mean and maximum temperature across the logged and old-growth forest sites.
+
+For reference, seedlings in the logged forest plots were planted in 2002–2003 and last censused in 2025, while seedlings in old-growth forest plots were planted in 2004 and last censused in 2023. Plot-level raster values were extracted from the 30 m pixel containing the plot centre. Because the LiDAR survey was not designed to provide coverage of the old-growth forest plots, 2020 data were unavailable for 14 of the 40 plots.
+
+![Temporal change in canopy cover for each plot in logged and old-growth forest. Individual plots are shown as points, with repeated measurements from the same plot connected by lines. Violins represent the distribution of canopy cover values for each year within each forest type. Colour indicates the net change in canopy cover over time and where data were only avalible at one time point they are coloured grey. Canopy cover is defined as the proportion of vegetation cover above 10 m. Note that the old-growth understory plots were not included in the analysis for the current manuscript, but are presented here for the sake of comparison. ](../code/notebooks/figures/2026-05-13_canopy-cover/unnamed-chunk-8-1.png){#fig-canopy-cover width=400}
+
+![Temporal change in maximum predicted temperature for each plot in logged and old-growth forest. Individual plots are shown as points, with repeated estimates for the same plot connected by lines. Violins represent the distribution of values for each year within each forest type. Colour indicates the net change in max temperature over time and where data were only avalible at one time point they are coloured grey. Note that the old-growth understory plots were not included in the analysis for the current manuscript, but are presented here for the sake of comparison.](../code/notebooks/figures/2026-05-13_canopy-cover/unnamed-chunk-13-1.png){#fig-max-temp width=400}
+
+![Temporal change in mean predicted temperature for each plot in logged and old-growth forest. Individual plots are shown as points, with repeated estimates for the same plot connected by lines. Violins represent the distribution of values for each year within each forest type. Colour indicates the net change in mean temperature over time and where data were only avalible at one time point they are coloured grey. Note that the old-growth understory plots were not included in the analysis for the current manuscript, but are presented here for the sake of comparison.](../code/notebooks/figures/2026-05-13_canopy-cover/unnamed-chunk-18-1.png){#fig-mean-temp width=400}
+
+# Additional details of plot selection and monitoring
+
+The logged forest dataset in this study comprised six 16-species plots from the Sabah Biodiversity Experiment, numbered 3, 5, 8, 11, 14 and 17. These plots were selected since they have been censused more intensively over the past 20 years (at least twelve full censuses compared to three for the remaining 118 plots). Plots 5, 11 and 14 received a climber-cutting treatment described in @sec-climb-cut.
+
+Three complete censuses were made of the entire Sabah Biodiversity Experiment at intervals of approximately one decade, in 2004, 2012 and 2023. A single full census can take several months to complete and since it was logistically infeasible to take diameter measurements at the time of planting, the first measurement of the logged forest seedlings occurred between seven and 28 months after planting. Since a full census is limited to once every several years, more frequent surveys are made of subsets of the plots. Six 16-species plots (plots numbered 3, 5, 8, 11, 14, 17) were surveyed an additional eight times between 2004 and 2020. Plots numbered 3, 5 and 8 were surveyed on an additional occasion in 2006 and two planting lines from each of five plots (3, 5, 8, 11 and 14) were surveyed an additional 14 times between 2014 and 2019. The seedlings which replaced any initial mortalities in the Sabah Biodiversity Experiment, planted in 2009 - 2010, superseded the first five censuses. Hence, in our dataset, the maximum number of sampling points for an individual seedling in the Sabah Biodiversity Experiment was 26 and the minimum was 6, see also @sec-summary-tabs.
+
+
+The old-growth forest dataset in this study comprised 20 canopy gap plots in the Danum Valley Conservation Area. The plots contain 25 species: 15 shared with the Sabah Biodiversity Experiment, nine additional dipterocarp species and one durian species. _Hopea ferruginea_, planted in the Sabah Biodiversity Experiment, was unavailable for planting in Danum Valley. Only the 15 shared species were included in the present study, see @sec-taxa.
+
+The Danum Valley Conservation Area plots have been censused in full on 13 occasions between 2004 and 2015 with surveys of subsets of the plots in intervening and subsequent years: on one occasion each in 2009 and 2014, nine times between 2004 and 2011, five times between 2015 and 2019, and once each in 2023, 2024 and 2025. Hence, the maximum number of sampling points for an individual seedling in the Danum Valley Conservation Area was 23 and the minimum was 13, see also @sec-summary-tabs.
 
 # Survival analysis of logged forest seedlings in their first census
 
@@ -154,144 +186,13 @@ We chose the value for our taper parameter $b_1 = 3.91$ by
 optimising on trees where we had diameter measurements both at the base and at
 breast height, to find the value which gave the lowest Root Mean Squared Error.
 
-![In (a), estimated values of basal diameter are plotted against their true values. The red line indicates where the estimate is equal to the true value. (b) Shows the distribution of the error around zero (red line).](../code/notebooks/figures/2025-07-28_estimate-basal-diameter/unnamed-chunk-7-1.png){#fig-est-basal width=400}
-
-# Prior choice {#sec-priors}
-
-![Prior and posterior distributions of growth model parameters on the link scale. Columns show model parameters; rows show prior and posterior distributions. The prior density is also shown in grey behind each posterior distribution, over the range displayed in that panel. The same prior was specified for both forest types. Axis scales vary among panels.](../code/notebooks/figures/2025-06-13_growth-prior-vs-posterior/unnamed-chunk-4-1.png){#fig-prior-gro width=400}
-
-![Prior and posterior distributions of survival model parameters on the link scale. Prior and posterior distributions are displayed in separate panels and colours indicate parameters estimated by the model. The same prior was specified for all the population-level parameters. Axis scales vary among panels.](../code/notebooks/figures/2025-06-18_survival-prior-vs-posterior/unnamed-chunk-4-1.png){#fig-prior-surv width=400}
-
-# Growth curves over time
-
-![Basal diameter measurements for all seedlings over time (black points). Coloured lines show the predicted growth curve for a typical seedling of each of the 15 species in the old-growth (green) and logged (yellow) forest. ](../code/notebooks/figures/2025-12-19_supp-growth-fits-w-data/sp_preds.png){#fig-gro-data width=325}
-
-![Basal diameter measurements for 20 randomly selected _Dipterocarpus conformis_ seedlings over time (black points). Coloured lines show the predicted growth curve for each individual in the old-growth (green) and logged (yellow) forest. ](../code/notebooks/figures/2025-12-19_supp-growth-fits-w-data/unnamed-chunk-9-1.png){#fig-gro-data-dc-ft width=325}
-
-![Basal diameter measurements for 20 randomly selected _Dipterocarpus conformis_ seedlings over time (black points). These are the same individuals which are shown in @fig-gro-data-dc-ft above. Coloured lines show the predicted growth curve for each individual in the old-growth (green) and logged (yellow) forest. Note that the y-axis scale varies between panels. ](../code/notebooks/figures/2025-12-19_supp-growth-fits-w-data/unnamed-chunk-10-1.png){#fig-gro-data-dc-ind width=325}
-
-# Posterior predictive checks
-
-![Posterior predictive check for the growth model, where the observed data is in dark blue (_y_) and 50 draws from the posterior distribution are in light blue (_y~rep~_).](../code/notebooks/figures/2025-09-12_posterior-predictive-checks/unnamed-chunk-4-1.png){#fig-ppcheck-gro width=400}
-
-```{r}
-#| label: tbl-growth-params
-#| tbl-cap: "Posterior estimates of population-level effects from the growth model on the link scale"
-
-readr::read_csv(
-	here::here(
-		"output",
-		"results",
-		"posterior_summary_growth.csv"
-	)
-) |>
-	knitr::kable()
-```
-
-![Posterior predictive check for the survival model, where the observed data is in dark blue (_y_) and 50 draws from the posterior distribution are in light blue (_y~rep~_). Conditional Kaplan-Meier curves, represented by _y_, were estimated for seedlings at representive values of basal diameter (the 0.25, 0.5 and 0.75 quartiles +/- the standard distribution multiplied by 0.01). Posterior preditions (_y~rep~_), were made for seedlings of these exact sizes (the 0.25, 0.5 and 0.75 quartiles). ](../code/notebooks/figures/2025-09-12_posterior-predictive-checks/unnamed-chunk-13-1.png){#fig-ppcheck-surv width=400}
-
-```{r}
-#| label: tbl-survival-params
-#| tbl-cap: "Posterior estimates of population-level effects from the survival model on the link scale"
-
-readr::read_csv(
-	here::here(
-		"output",
-		"results",
-		"posterior_summary_survival.csv"
-	)
-) |>
-	knitr::kable()
-```
-
-# Growth-survival correlations
-
-![Pairwise Pearson's correlation coefficients for growth and survival parameters at the species level. _B~20~_ is the model derived basal diameter at 20 years (mm), _k~G~/e_ is the maximum relative growth rate, _T~i~_ is the time (years) at inflection of the growth curve, i.e., the time to reach maximum growth rate, and $\mu$ is the mean of the Weibull distribution, representing survival time. ](../code/notebooks/figures/2026-05-12_growth-survival-trade-off/unnamed-chunk-6-1.png){#fig-gro-surv-corr width=400}
-
-# Temporal change in canopy cover and microclimate
-
-LiDAR data collected in 2013, 2014 and 2020^[Jackson, T.D. _et al._ Airborne laser scanning data for the Sabah Biodiversity Experiment from 2013 and 2020. Zenodo. (2025). doi: [10.5281/zenodo.14917551](https://doi.org/10.5281/zenodo.14917551)] were used to estimate canopy cover and derive microclimate predictions using methods adapted from Jucker _et al._ (2018).^[Jucker, T. _et al._ Canopy structure and topography jointly constrain the microclimate of human-modified tropical landscapes. Global Change Biology 24, 5243-5258 (2018). doi: [10.1111/gcb.14415](https://doi.org/10.1111/gcb.14415)]
-
-Canopy height models and digital terrain models were used to generate 30 m resolution rasters describing elevation, slope, topographic position index, mean and maximum canopy height, and canopy cover above 10 m. Canopy cover was defined as the proportion of each 30 × 30 m pixel with vegetation taller than 10 m.
-
-Regression models were fitted using microclimate measurements from SAFE, Danum Valley and Maliau Basin, following Jucker _et al._ (2018) with four modifications: predictors were derived at 30 m rather than 50 m resolution; canopy cover above 10 m replaced canopy cover above 2 m; plant area index was not included; and interaction terms were omitted. The models were used to predict mean and maximum temperature across the logged and old-growth forest sites.
-
-For reference, seedlings in the logged forest plots were planted in 2002–2003 and last censused in 2025, while seedlings in old-growth forest plots were planted in 2004 and last censused in 2023. Plot-level raster values were extracted from the 30 m pixel containing the plot centre. Because the LiDAR survey was not designed to provide coverage of the old-growth forest plots, 2020 data were unavailable for 14 of the 40 plots.
-
-![Temporal change in canopy cover for each plot in logged and old-growth forest. Individual plots are shown as points, with repeated measurements from the same plot connected by lines. Violins represent the distribution of canopy cover values for each year within each forest type. Colour indicates the net change in canopy cover over time and where data were only avalible at one time point they are coloured grey. Canopy cover is defined as the proportion of vegetation cover above 10 m. Note that the old-growth understory plots were not included in the analysis for the current manuscript, but are presented here for the sake of comparison. ](../code/notebooks/figures/2026-05-13_canopy-cover/unnamed-chunk-8-1.png){#fig-canopy-cover width=400}
-
-![Temporal change in maximum predicted temperature for each plot in logged and old-growth forest. Individual plots are shown as points, with repeated estimates for the same plot connected by lines. Violins represent the distribution of values for each year within each forest type. Colour indicates the net change in max temperature over time and where data were only avalible at one time point they are coloured grey. Note that the old-growth understory plots were not included in the analysis for the current manuscript, but are presented here for the sake of comparison.](../code/notebooks/figures/2026-05-13_canopy-cover/unnamed-chunk-13-1.png){#fig-max-temp width=400}
-
-![Temporal change in mean predicted temperature for each plot in logged and old-growth forest. Individual plots are shown as points, with repeated estimates for the same plot connected by lines. Violins represent the distribution of values for each year within each forest type. Colour indicates the net change in mean temperature over time and where data were only avalible at one time point they are coloured grey. Note that the old-growth understory plots were not included in the analysis for the current manuscript, but are presented here for the sake of comparison.](../code/notebooks/figures/2026-05-13_canopy-cover/unnamed-chunk-18-1.png){#fig-mean-temp width=400}
-
-
-# Old-growth forest understory plots
-
-In the old-growth forest, each canopy gap seedling plot was paired with a plot 30 m from the gap, under closed canopy. We included only the gap plots in our analysis since they are likely more comparable to the selectively logged forest site in terms of light conditions and were monitored for 10 years longer than the understory plots. However, we provide a visualisation of the understory plot data here for context (@fig-understory).
-
-![Survival and basal diameter growth of seedlings planted in canopy gaps and the understory of old-growth forest. (a) Shows the relationship between time and log-transformed mean basal diameter (mm) for individual seedlings. Each point represents a seedling. (b) Shows the number of seedlings recorded as alive or dead at each census in gap and understory planting sites. Not every plot was visited in each census, hence the total count of seedlings can vary.](../code/notebooks/figures/2026-11-12_gap-v-understory/unnamed-chunk-4-1.png){#fig-understory width=400}
+![In (a), estimated values of basal diameter are plotted against their observed ("true") values. The red line indicates where the estimate is equal to the observed value. (b) Shows the distribution of the error around zero (red line).](../code/notebooks/figures/2025-07-28_estimate-basal-diameter/unnamed-chunk-7-1.png){#fig-est-basal width=400}
 
 # Diameter measurements
 
 Basal diameter measurements were substantially more complete than measurements taken at breast height (DBH), as DBH could only be recorded once seedlings had reached the required height. DBH was missing for 55% of observations of living seedlings, compared with just 0.73% for basal diameter. Consequently, we fitted our models using basal diameter. However, the DBH growth data largely followed the same trajectories as those observed for basal diameter (@fig-diameters).
 
 ![Seedling (a) basal diameter and (b) diameter at breast height (DBH) over time in logged and old-growth forests. Points show individual measurements; lines show generalized additive model (GAM) fits, with shaded 95% confidence intervals. GAMs were fit with `ggplot2::geom_smooth(method = "gam")`. Sample sizes indicate the number of plotted measurements in each panel.](../code/notebooks/figures/2026-11-13_dbh-vs-dbase/unnamed-chunk-3-1.png){#fig-diameters width=400}
-
-# Summary of seedling observations by census and plot {#sec-summary-tabs}
-
-```{r}
-#| label: tbl-summary-logged
-#| tbl-cap: "Count of observed living seedlings in each census of the logged forest plots. Each column corresponds to a plot and each row to a census. Not every plot was included in every census and in censuses 11-19, only two planting lines of five plots were surveyed. Censuses are not evenly spaced in time and each full census took several months to complete. Approximately 1,320 seedlings were planted in each plot, and any seedlings which had died by census 01, were replanted between censuses 05 and 06."
-
-readr::read_rds(
-	here::here(
-		"data",
-		"derived",
-		"data_cleaned.rds"
-	)
-) |>
-	filter(forest_type == "logged") |>
-	group_by(census_no, plot) |>
-	summarise(n = sum(survival)) |>
-	pivot_wider(values_from = n, names_from = plot, names_prefix = "Plot ") |>
-	mutate(total = rowSums(pick(where(is.numeric)), na.rm = TRUE)) |>
-	rename(
-		"Census no." = census_no,
-		"Total" = total
-	) |>
-	arrange(`Census no.`) |>
-	knitr::kable(format = "latex", linesep = "", booktabs = TRUE) |>
-	kableExtra::kable_styling(font_size = 8)
-```
-
-::: {.landscape}
-
-```{r}
-#| label: tbl-summary-oldg
-#| tbl-cap: "Count of observed living seedlings in each census of the old-growth forest canopy gap plots. Each column corresponds to a plot and each row to a census. Censuses are not evenly spaced in time and not every plot was included in every census. Each plot was planted with 25 individual seedlings, with the intention of including one individual from each of the 25 species. However, due to occasional misidentification or limited availability, some species were represented by multiple individuals, while others were absent. In this study, we focus on the 15 species that were also planted in the logged forest site. Consequently, the initial number of individuals occasionally differs from 15, with some plots containing 14 or 16 individuals."
-
-readr::read_rds(
-	here::here(
-		"data",
-		"derived",
-		"data_cleaned.rds"
-	)
-) |>
-	filter(forest_type == "primary") |>
-	group_by(census_no, plot) |>
-	summarise(n = sum(survival)) |>
-	pivot_wider(values_from = n, names_from = plot) |>
-	mutate(total = rowSums(pick(where(is.numeric)), na.rm = TRUE)) |>
-	rename(
-		"Census no." = census_no,
-		"Total" = total
-	) |>
-	arrange(`Census no.`) |>
-	knitr::kable(format = "latex", linesep = "", booktabs = TRUE) |>
-	kableExtra::kable_styling(font_size = 8)
-```
-
-:::
 
 # Statistical model specification
 
@@ -383,13 +284,110 @@ S_n(L_n), & \text{right-censored}.
 \end{cases}
 $$
 
-# Additional details of plot selection and monitoring
+# Prior choice {#sec-priors}
 
-The logged forest dataset in this study comprised six 16-species plots from the Sabah Biodiversity Experiment, numbered 3, 5, 8, 11, 14 and 17. These plots were selected since they have been censused more intensively over the past 20 years (at least twelve full censuses compared to three for the remaining 118 plots). Plots 5, 11 and 14 received a climber-cutting treatment described in @sec-climb-cut.
+![Prior and posterior distributions of growth model parameters on the link scale. Columns show model parameters; rows show prior and posterior distributions. The prior density is also shown in grey behind each posterior distribution, over the range displayed in that panel. The same prior was specified for both forest types. Axis scales vary among panels.](../code/notebooks/figures/2025-06-13_growth-prior-vs-posterior/unnamed-chunk-4-1.png){#fig-prior-gro width=400}
 
-Three complete censuses were made of the entire Sabah Biodiversity Experiment at intervals of approximately one decade, in 2004, 2012 and 2023. A single full census can take several months to complete and since it was logistically infeasible to take diameter measurements at the time of planting, the first measurement of the logged forest seedlings occurred between seven and 28 months after planting. Since a full census was limited to once every several years, more frequent surveys are made of subsets of the plots. Six 16-species plots (plots numbered 3, 5, 8, 11, 14, 17) were surveyed an additional eight times between 2004 and 2020. Plots numbered 3, 5 and 8 were surveyed on an additional occasion in 2006 and two planting lines from each of five plots (3, 5, 8, 11 and 14) were surveyed an additional 14 times between 2014 and 2019. The seedlings which replaced any initial mortalities in the Sabah Biodiversity Experiment, planted in 2009 - 2010, superseded the first five censuses. Hence, in our dataset, the maximum number of sampling points for an individual seedling in the Sabah Biodiversity Experiment was 26 and the minimum was 6, see also @sec-summary-tabs.
+![Prior and posterior distributions of survival model parameters on the link scale. Prior and posterior distributions are displayed in separate panels and colours indicate parameters estimated by the model. The same prior was specified for all the population-level parameters. Axis scales vary among panels.](../code/notebooks/figures/2025-06-18_survival-prior-vs-posterior/unnamed-chunk-4-1.png){#fig-prior-surv width=400}
 
+# Growth curves over time
 
-The old-growth forest dataset in this study comprised 20 canopy gap plots in the Danum Valley Conservation Area. The plots contain 25 species: 15 shared with the Sabah Biodiversity Experiment, nine additional dipterocarp species and one durian species. _Hopea ferruginea_, planted in the Sabah Biodiversity Experiment, was unavailable for planting in Danum Valley. Only the 15 shared species were included in the present study, see @sec-taxa.
+![Basal diameter measurements for all seedlings over time (black points). Coloured lines show the predicted growth curve for a typical seedling of each of the 15 species in the old-growth (green) and logged (yellow) forest. ](../code/notebooks/figures/2025-12-19_supp-growth-fits-w-data/sp_preds.png){#fig-gro-data width=325}
 
-The Danum Valley Conservation Area plots have been censused in full on 13 occasions between 2004 and 2015 with surveys of subsets of the plots in intervening and subsequent years: on one occasion each in 2009 and 2014, nine times between 2004 and 2011, five times between 2015 and 2019, and once each in 2023, 2024 and 2025. Hence, the maximum number of sampling points for an individual seedling in the Danum Valley Conservation Area was 23 and the minimum was 13, see also @sec-summary-tabs.
+![Basal diameter measurements for 20 randomly selected _Dipterocarpus conformis_ seedlings over time (black points). Coloured lines show the predicted growth curve for each individual in the old-growth (green) and logged (yellow) forest. ](../code/notebooks/figures/2025-12-19_supp-growth-fits-w-data/unnamed-chunk-9-1.png){#fig-gro-data-dc-ft width=325}
+
+![Basal diameter measurements for 20 randomly selected _Dipterocarpus conformis_ seedlings over time (black points). These are the same individuals which are shown in @fig-gro-data-dc-ft above. Coloured lines show the predicted growth curve for each individual in the old-growth (green) and logged (yellow) forest. Note that the y-axis scale varies between panels. ](../code/notebooks/figures/2025-12-19_supp-growth-fits-w-data/unnamed-chunk-10-1.png){#fig-gro-data-dc-ind width=325}
+
+# Posterior predictive checks
+
+![Posterior predictive check for the growth model, where the observed data is in dark blue (_y_) and 50 draws from the posterior distribution are in light blue (_y~rep~_).](../code/notebooks/figures/2025-09-12_posterior-predictive-checks/unnamed-chunk-4-1.png){#fig-ppcheck-gro width=400}
+
+```{r}
+#| label: tbl-growth-params
+#| tbl-cap: "Posterior estimates of population-level effects from the growth model on the link scale"
+
+readr::read_csv(
+	here::here(
+		"output",
+		"results",
+		"posterior_summary_growth.csv"
+	)
+) |>
+	knitr::kable(digits = c(NA, NA, 2, 2, 2, 3, 0, 0))
+```
+
+![Posterior predictive check for the survival model, where the observed data is in dark blue (_y_) and 50 draws from the posterior distribution are in light blue (_y~rep~_). Conditional Kaplan-Meier curves, represented by _y_, were estimated for seedlings at representive values of basal diameter (the 0.25, 0.5 and 0.75 quartiles +/- the standard distribution multiplied by 0.01). Posterior preditions (_y~rep~_), were made for seedlings of these exact sizes (the 0.25, 0.5 and 0.75 quartiles). ](../code/notebooks/figures/2025-09-12_posterior-predictive-checks/unnamed-chunk-13-1.png){#fig-ppcheck-surv width=400}
+
+```{r}
+#| label: tbl-survival-params
+#| tbl-cap: "Posterior estimates of population-level effects from the survival model on the link scale"
+
+readr::read_csv(
+	here::here(
+		"output",
+		"results",
+		"posterior_summary_survival.csv"
+	)
+) |>
+	knitr::kable(digits = c(NA, 2, 2, 2, 3, 0, 0))
+```
+
+# Summary of seedling observations by census and plot {#sec-summary-tabs}
+
+```{r}
+#| label: tbl-summary-logged
+#| tbl-cap: "Count of observed living seedlings in each census of the logged forest plots. Each column corresponds to a plot and each row to a census. Not every plot was included in every census and in censuses 11-19, only two planting lines of five plots were surveyed. Censuses are not evenly spaced in time and each full census took several months to complete. Approximately 1,320 seedlings were planted in each plot, and any seedlings which had died by census 01, were replanted between censuses 05 and 06."
+
+readr::read_rds(
+	here::here(
+		"data",
+		"derived",
+		"data_cleaned.rds"
+	)
+) |>
+	filter(forest_type == "logged") |>
+	group_by(census_no, plot) |>
+	summarise(n = sum(survival)) |>
+	pivot_wider(values_from = n, names_from = plot, names_prefix = "Plot ") |>
+	mutate(total = rowSums(pick(where(is.numeric)), na.rm = TRUE)) |>
+	rename(
+		"Census no." = census_no,
+		"Total" = total
+	) |>
+	arrange(`Census no.`) |>
+	knitr::kable(format = "latex", linesep = "", booktabs = TRUE) |>
+	kableExtra::kable_styling(font_size = 8)
+```
+
+::: {.landscape}
+
+```{r}
+#| label: tbl-summary-oldg
+#| tbl-cap: "Count of observed living seedlings in each census of the old-growth forest canopy gap plots. Each column corresponds to a plot and each row to a census. Censuses are not evenly spaced in time and not every plot was included in every census. Each plot was planted with 25 individual seedlings, with the intention of including one individual from each of the 25 species. However, due to occasional misidentification or limited availability, some species were represented by multiple individuals, while others were absent. In this study, we focus on the 15 species that were also planted in the logged forest site. Consequently, the initial number of individuals occasionally differs from 15, with some plots containing 14 or 16 individuals."
+
+readr::read_rds(
+	here::here(
+		"data",
+		"derived",
+		"data_cleaned.rds"
+	)
+) |>
+	filter(forest_type == "primary") |>
+	group_by(census_no, plot) |>
+	summarise(n = sum(survival)) |>
+	pivot_wider(values_from = n, names_from = plot) |>
+	mutate(total = rowSums(pick(where(is.numeric)), na.rm = TRUE)) |>
+	rename(
+		"Census no." = census_no,
+		"Total" = total
+	) |>
+	arrange(`Census no.`) |>
+	knitr::kable(format = "latex", linesep = "", booktabs = TRUE) |>
+	kableExtra::kable_styling(font_size = 8)
+```
+
+:::
+
+# Growth-survival correlations
+
+![Pairwise Pearson's correlation coefficients for growth and survival parameters at the species level. _B~20~_ is the model derived basal diameter at 20 years (mm), _k~G~/e_ is the maximum relative growth rate, _T~i~_ is the time (years) at inflection of the growth curve, i.e., the time to reach maximum growth rate, and $\mu$ is the mean of the Weibull distribution, representing survival time. ](../code/notebooks/figures/2026-05-12_growth-survival-trade-off/unnamed-chunk-6-1.png){#fig-gro-surv-corr width=400}
